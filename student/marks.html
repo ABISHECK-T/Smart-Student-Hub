@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Assessment Marks by Category</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Main container for sidebar and content */
+        .container {
+            display: flex;
+            width: 100%;
+        }
+        
+        /* Sidebar styles */
+        .sidebar {
+            width: 220px;
+            background-color: #007BFF;
+            min-height: 100vh;
+            padding-top: 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar a:hover {
+            background-color: #0056b3;
+        }
+        
+        .sidebar a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main content area */
+        .main-content-area {
+            flex: 1;
+            margin-left: 220px; /* Same as sidebar width */
+            padding: 20px;
+        }
+        
+        .content-container {
+            max-width: 900px;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px auto;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #007BFF;
+        }
+
+        h2 {
+            margin-top: 40px;
+            color: #333;
+            border-bottom: 2px solid #007BFF;
+            padding-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tr:hover {
+            background-color: #f0f7ff;
+        }
+
+        .cgpa-gpa-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f1f1f1;
+            border-radius: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .cgpa-gpa-container div {
+            margin-left: 30px;
+            font-size: 18px;
+            text-align: right;
+            font-weight: bold;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 64px;
+                overflow: hidden;
+            }
+            
+            .sidebar a span {
+                display: none;
+            }
+            
+            .sidebar a i {
+                margin-right: 0;
+                font-size: 20px;
+            }
+            
+            .main-content-area {
+                margin-left: 64px;
+            }
+            
+            .cgpa-gpa-container {
+                flex-direction: column;
+                align-items: flex-end;
+            }
+            
+            .cgpa-gpa-container div {
+                margin-left: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <a href="index.html">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="student-home.html">
+                <i class="fas fa-home"></i>
+                <span>Student Home</span>
+            </a>
+            <a href="certicates.html">
+                <i class="fas fa-certificate"></i>
+                <span>View Certificates</span>
+            </a>
+            <a href="upload.html">
+                <i class="fas fa-upload"></i>
+                <span>Upload Certificate</span>
+            </a>
+            <a href="marks.html">
+                <i class="fas fa-tasks"></i>
+                <span>Assessments</span>
+            </a>
+        </div>
+        
+        <!-- Main content area -->
+        <div class="main-content-area">
+           
+                <h1>Assessment Marks</h1>
+
+                <h2>CAT 1 Marks</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Mathematics</td><td>75</td></tr>
+                        <tr><td>Physics</td><td>70</td></tr>
+                        <tr><td>Chemistry</td><td>68</td></tr>
+                        <tr><td>Computer Science</td><td>85</td></tr>
+                        <tr><td>English</td><td>80</td></tr>
+                    </tbody>
+                </table>
+
+                <h2>CAT 2 Marks</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Mathematics</td><td>78</td></tr>
+                        <tr><td>Physics</td><td>72</td></tr>
+                        <tr><td>Chemistry</td><td>70</td></tr>
+                        <tr><td>Computer Science</td><td>88</td></tr>
+                        <tr><td>English</td><td>82</td></tr>
+                    </tbody>
+                </table>
+
+                <h2>CAT 3 Marks</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Mathematics</td><td>80</td></tr>
+                        <tr><td>Physics</td><td>75</td></tr>
+                        <tr><td>Chemistry</td><td>73</td></tr>
+                        <tr><td>Computer Science</td><td>90</td></tr>
+                        <tr><td>English</td><td>85</td></tr>
+                    </tbody>
+                </table>
+
+                <h2>Semester Marks</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Mathematics</td><td>76</td></tr>
+                        <tr><td>Physics</td><td>74</td></tr>
+                        <tr><td>Chemistry</td><td>71</td></tr>
+                        <tr><td>Computer Science</td><td>89</td></tr>
+                        <tr><td>English</td><td>83</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="cgpa-gpa-container">
+                    <div><strong>CGPA:</strong> 8.4</div>
+                    <div><strong>GPA:</strong> 9.1</div>
+                </div>
+            </div>
+        
+    </div>
+
+</body>
+
+</html>

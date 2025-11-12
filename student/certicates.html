@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>View Certificates</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Main container for sidebar and content */
+        .container {
+            display: flex;
+            width: 100%;
+        }
+        
+        /* Sidebar styles */
+        .sidebar {
+            width: 220px;
+            background-color: #007BFF;
+            min-height: 100vh;
+            padding-top: 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar a:hover {
+            background-color: #0056b3;
+        }
+        
+        .sidebar a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main content area */
+        .main-content-area {
+            flex: 1;
+            margin-left: 220px; /* Same as sidebar width */
+            padding: 30px;
+        }
+
+        .content-container {
+            max-width: 900px;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 0 auto;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #007BFF;
+            font-size: 32px;
+        }
+
+        .certificate-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #f8f9ff, #f0f3ff);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 5px solid #007BFF;
+        }
+        
+        .certificate-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            background: linear-gradient(135deg, #f0f3ff, #e8edff);
+        }
+
+        .certificate-left {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .certificate-card img {
+            width: 160px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 25px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            border: 1px solid #e0e0e0;
+        }
+
+        .certificate-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .certificate-details h3 {
+            font-size: 20px;
+            margin: 0 0 12px;
+            color: #333;
+        }
+
+        .certificate-details a {
+            text-decoration: none;
+            color: #007BFF;
+            font-weight: bold;
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: #e6f0ff;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+            width: fit-content;
+        }
+        
+        .certificate-details a:hover {
+            background-color: #d0e4ff;
+        }
+        
+        .certificate-info {
+            display: flex;
+            margin-top: 10px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .certificate-info span {
+            margin-right: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .certificate-info i {
+            margin-right: 5px;
+            color: #007BFF;
+        }
+
+        .verified-status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .verified {
+            background-color: #28a745;
+        }
+
+        .not-verified {
+            background-color: #dc3545;
+        }
+        
+        .status-text {
+            font-weight: bold;
+            margin-left: 10px;
+            font-size: 15px;
+        }
+        
+        .status-container {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 900px) {
+            .certificate-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .certificate-left {
+                flex-direction: column;
+                align-items: flex-start;
+                width: 100%;
+            }
+            
+            .certificate-card img {
+                width: 100%;
+                height: auto;
+                max-height: 200px;
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .status-container {
+                align-self: flex-end;
+                margin-top: 15px;
+                flex-direction: row;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+                overflow: hidden;
+            }
+            
+            .sidebar a span {
+                display: none;
+            }
+            
+            .sidebar a i {
+                margin-right: 0;
+                font-size: 20px;
+            }
+            
+            .main-content-area {
+                margin-left: 70px;
+                padding: 20px;
+            }
+            
+            .content-container {
+                padding: 20px;
+            }
+            
+            .certificate-info {
+                flex-direction: column;
+            }
+            
+            .certificate-info span {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <a href="index.html">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="student-home.html">
+                <i class="fas fa-home"></i>
+                <span>Student Home</span>
+            </a>
+            <a href="certicates.html">
+                <i class="fas fa-certificate"></i>
+                <span>View Certificates</span>
+            </a>
+            <a href="upload.html">
+                <i class="fas fa-upload"></i>
+                <span>Upload Certificate</span>
+            </a>
+            <a href="marks.html">
+                <i class="fas fa-tasks"></i>
+                <span>Assessments</span>
+            </a>
+        </div>
+        
+        <!-- Main content area -->
+        <div class="main-content-area">
+            
+                <h1>Uploaded Certificates</h1>
+
+                <div class="certificate-card">
+                    <div class="certificate-left">
+                        <img src="c1.jpg" alt="Web Development Workshop Certificate"/>
+                        <div class="certificate-details">
+                            <h3>Web Development Workshop</h3>
+                            <div class="certificate-info">
+                                <span><i class="fas fa-calendar"></i> March 15, 2023</span>
+                                <span><i class="fas fa-trophy"></i> 15 SAP Points</span>
+                            </div>
+                            <a href="c1.jpg" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> View Certificate
+                            </a>
+                        </div>
+                    </div>
+                    <div class="status-container">
+                        <div class="verified-status verified"></div>
+                        <div class="status-text">Verified</div>
+                    </div>
+                </div>
+
+                <div class="certificate-card">
+                    <div class="certificate-left">
+                        <img src="c2.jpg" alt="Data Science Certification"/>
+                        <div class="certificate-details">
+                            <h3>Data Science Certification</h3>
+                            <div class="certificate-info">
+                                <span><i class="fas fa-calendar"></i> May 22, 2023</span>
+                                <span><i class="fas fa-trophy"></i> 25 SAP Points</span>
+                            </div>
+                            <a href="c2.jpg" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> View Certificate
+                            </a>
+                        </div>
+                    </div>
+                    <div class="status-container">
+                        <div class="verified-status verified"></div>
+                        <div class="status-text">Verified</div>
+                    </div>
+                </div>
+
+                <div class="certificate-card">
+                    <div class="certificate-left">
+                        <img src="c3.jpg" alt="AI & ML Seminar Certificate"/>
+                        <div class="certificate-details">
+                            <h3>AI & ML Seminar</h3>
+                            <div class="certificate-info">
+                                <span><i class="fas fa-calendar"></i> July 10, 2023</span>
+                                <span><i class="fas fa-trophy"></i> 10 SAP Points</span>
+                            </div>
+                            <a href="c3.jpg" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> View Certificate
+                            </a>
+                        </div>
+                    </div>
+                    <div class="status-container">
+                        <div class="verified-status not-verified"></div>
+                        <div class="status-text">Pending</div>
+                    </div>
+                
+
+                <!-- Add more certificate-card divs as needed -->
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

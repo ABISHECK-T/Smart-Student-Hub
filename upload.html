@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Upload Certificate</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Main container for sidebar and content */
+        .container {
+            display: flex;
+            width: 100%;
+        }
+        
+        /* Sidebar styles */
+        .sidebar {
+            width: 220px;
+            background-color: #007BFF;
+            min-height: 100vh;
+            padding-top: 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar a:hover {
+            background-color: #0056b3;
+        }
+        
+        .sidebar a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+    .sidebar a.active {
+      background: rgba(255, 255, 255, 0.2);
+      border-left: 4px solid white;
+    }
+        /* Main content area */
+        .main-content-area {
+            flex: 1;
+            margin-left: 220px; /* Same as sidebar width */
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        
+        .form-container {
+            max-width: 600px;
+            width: 100%;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #007BFF;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        form input[type="text"],
+        form input[type="date"],
+        form input[type="number"],
+        form textarea,
+        form input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        form input:focus,
+        form textarea:focus {
+            border-color: #007BFF;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+        }
+
+        form textarea {
+            resize: vertical;
+            height: 100px;
+            font-family: Arial, sans-serif;
+        }
+
+        form button {
+            background-color: #007BFF;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+
+        form button:hover {
+            background-color: #0056b3;
+        }
+        
+        /* File upload styling */
+        input[type="file"]::file-selector-button {
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-right: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        input[type="file"]::file-selector-button:hover {
+            background-color: #e0e0e0;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 64px;
+                overflow: hidden;
+            }
+            
+            .sidebar a span {
+                display: none;
+            }
+            
+            .sidebar a i {
+                margin-right: 0;
+                font-size: 20px;
+            }
+            
+            .main-content-area {
+                margin-left: 64px;
+                padding: 15px;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <a href="index.html">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+                       <a href="student-home.html">
+                <i class="fas fa-home"></i>
+                <span>Student Home</span>
+            </a>
+            <a href="certicates.html">
+                <i class="fas fa-certificate"></i>
+                <span>View Certificates</span>
+            </a>
+            <a href="upload.html" class="active">
+                <i class="fas fa-upload"></i>
+                <span>Upload Certificate</span>
+            </a>
+            <a href="marks.html">
+                <i class="fas fa-tasks"></i>
+                <span>Assessments</span>
+            </a>
+        </div>
+        <!-- Main content area -->
+        <div class="main-content-area">
+            <div class="form-container">
+                <h1>Upload Certificate</h1>
+
+                <form action="#" method="POST" enctype="multipart/form-data">
+                    <label for="event-name">Event Name</label>
+                    <input type="text" id="event-name" name="event-name" placeholder="Enter the event name" required />
+
+                    <label for="event-desc">Event Description</label>
+                    <textarea id="event-desc" name="event-desc" placeholder="Describe the event" required></textarea>
+
+                    <label for="event-date">Date of Event</label>
+                    <input type="date" id="event-date" name="event-date" required />
+
+                    <label for="sap-points">SAP Points Collected</label>
+                    <input type="number" id="sap-points" name="sap-points" placeholder="Enter SAP points" required />
+
+                    <label for="certificate-file">Upload Certificate (PDF/Image)</label>
+                    <input type="file" id="certificate-file" name="certificate-file" accept=".pdf, .jpg, .jpeg, .png" required />
+
+                    <button type="submit">Upload Certificate</button>
+                </form>
+            </div>
+       
+    </div>
+
+</body>
+
+</html>

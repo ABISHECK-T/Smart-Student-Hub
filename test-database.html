@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Database Connection Test - Student Hub SIH 2024</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+  <style>
+    .test-result {
+      margin: 10px 0;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+    }
+    .test-success {
+      background: #d4edda;
+      border-color: #28a745;
+      color: #155724;
+    }
+    .test-error {
+      background: #f8d7da;
+      border-color: #dc3545;
+      color: #721c24;
+    }
+    .test-info {
+      background: #d1ecf1;
+      border-color: #17a2b8;
+      color: #0c5460;
+    }
+    .test-warning {
+      background: #fff3cd;
+      border-color: #ffc107;
+      color: #856404;
+    }
+    .code-block {
+      background: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-radius: 4px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 0.9em;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-10">
+        <div class="text-center mb-5">
+          <h1 class="display-6 text-primary">
+            <i class="fas fa-database me-3"></i>Database Connection Test
+          </h1>
+          <p class="lead text-muted">Student Hub SIH 2024 - Firebase Integration Test</p>
+        </div>
+
+        <!-- Test Results Container -->
+        <div id="testResults">
+          <div class="test-result test-info">
+            <h5><i class="fas fa-info-circle me-2"></i>Starting Database Tests...</h5>
+            <p class="mb-0">Please wait while we test your Firebase configuration.</p>
+          </div>
+        </div>
+
+        <!-- Test Actions -->
+        <div class="card mt-4">
+          <div class="card-header">
+            <h5 class="mb-0">
+              <i class="fas fa-play me-2"></i>Test Actions
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <button type="button" class="btn btn-primary w-100 mb-2" onclick="runAllTests()">
+                  <i class="fas fa-play me-2"></i>Run All Tests
+                </button>
+                <button type="button" class="btn btn-success w-100 mb-2" onclick="testCreateUser()">
+                  <i class="fas fa-user-plus me-2"></i>Test Create User
+                </button>
+                <button type="button" class="btn btn-info w-100 mb-2" onclick="testReadData()">
+                  <i class="fas fa-eye me-2"></i>Test Read Data
+                </button>
+              </div>
+              <div class="col-md-6">
+                <button type="button" class="btn btn-warning w-100 mb-2" onclick="testAuthentication()">
+                  <i class="fas fa-lock me-2"></i>Test Authentication
+                </button>
+                <button type="button" class="btn btn-secondary w-100 mb-2" onclick="clearResults()">
+                  <i class="fas fa-trash me-2"></i>Clear Results
+                </button>
+                <a href="database-viewer.html" class="btn btn-outline-primary w-100 mb-2">
+                  <i class="fas fa-table me-2"></i>View Database
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Configuration Info -->
+        <div class="card mt-4">
+          <div class="card-header">
+            <h5 class="mb-0">
+              <i class="fas fa-cog me-2"></i>Current Configuration
+            </h5>
+          </div>
+          <div class="card-body">
+            <div id="configInfo" class="code-block">
+              Loading configuration...
+            </div>
+          </div>
+        </div>
+
+        <!-- Sample Data -->
+        <div class="card mt-4">
+          <div class="card-header">
+            <h5 class="mb-0">
+              <i class="fas fa-database me-2"></i>Sample Test Data
+            </h5>
+          </div>
+          <div class="card-body">
+            <p>This test will create sample data in your Firebase database:</p>
+            <div class="code-block">
+{
+  "testUser": {
+    "firstName": "Test",
+    "lastName": "User",
+    "email": "test@example.com",
+    "department": "Computer Science",
+    "facultyId": "TEST001",
+    "role": "faculty",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  }
+}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Firebase Configuration -->
+  <script type="module" src="js/firebase-config.js"></script>
+
+  <script type="module">
+    import { 
+      getFirestore, 
+      collection, 
+      addDoc,
+      getDocs,
+      doc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { 
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      deleteUser
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    const db = getFirestore();
+    const auth = getAuth();
+    const resultsContainer = document.getElementById('testResults');
+    const configInfo = document.getElementById('configInfo');
+
+    // Utility functions
+    function addResult(type, title, message, details = null) {
+      const resultDiv = document.createElement('div');
+      resultDiv.className = `test-result test-${type}`;
+      
+      let icon = 'info-circle';
+      if (type === 'success') icon = 'check-circle';
+      if (type === 'error') icon = 'exclamation-triangle';
+      if (type === 'warning') icon = 'exclamation-circle';
+      
+      resultDiv.innerHTML = `
+        <h5><i class="fas fa-${icon} me-2"></i>${title}</h5>
+        <p class="mb-0">${message}</p>
+        ${details ? `<div class="code-block mt-2">${details}</div>` : ''}
+      `;
+      
+      resultsContainer.appendChild(resultDiv);
+      resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function showConfig() {
+      try {
+        // Get config from firebase-config.js globals
+        const config = {
+          projectId: "student-hub-sih-2024",
+          authDomain: "student-hub-sih-2024.firebaseapp.com",
+          status: "Checking..."
+        };
+        
+        configInfo.innerHTML = JSON.stringify(config, null, 2);
+      } catch (error) {
+        configInfo.innerHTML = `Error loading config: ${error.message}`;
+      }
+    }
+
+    // Test functions
+    async function testFirebaseConnection() {
+      addResult('info', 'Testing Firebase Connection', 'Attempting to connect to Firebase...');
+      
+      try {
+        // Try to access Firestore
+        const testCollection = collection(db, 'test');
+        await getDocs(testCollection);
+        
+        addResult('success', 'Firebase Connection', 'Successfully connected to Firebase!');
+        return true;
+      } catch (error) {
+        addResult('error', 'Firebase Connection Failed', 
+          'Could not connect to Firebase. Please check your configuration.', 
+          error.message);
+        return false;
+      }
+    }
+
+    async function testCreateUser() {
+      addResult('info', 'Testing User Creation', 'Creating test user in database...');
+      
+      try {
+        const testUserData = {
+          firstName: "Test",
+          lastName: "User",
+          email: "test@example.com",
+          department: "Computer Science",
+          facultyId: "TEST001",
+          role: "faculty",
+          createdAt: new Date().toISOString(),
+          testData: true
+        };
+
+        // Add to users collection
+        const usersCollection = collection(db, 'users');
+        const userDocRef = await addDoc(usersCollection, testUserData);
+        
+        // Add to faculty collection
+        const facultyCollection = collection(db, 'faculty');
+        await addDoc(facultyCollection, {
+          ...testUserData,
+          subjects: ["Test Subject"],
+          classes: ["Test Class"]
+        });
+
+        addResult('success', 'User Creation', 
+          'Successfully created test user in database!',
+          `User ID: ${userDocRef.id}`);
+        return true;
+      } catch (error) {
+        addResult('error', 'User Creation Failed', 
+          'Could not create test user in database.',
+          error.message);
+        return false;
+      }
+    }
+
+    async function testReadData() {
+      addResult('info', 'Testing Data Reading', 'Reading data from collections...');
+      
+      try {
+        // Read users collection
+        const usersCollection = collection(db, 'users');
+        const usersSnapshot = await getDocs(usersCollection);
+        
+        // Read faculty collection
+        const facultyCollection = collection(db, 'faculty');
+        const facultySnapshot = await getDocs(facultyCollection);
+
+        const usersCount = usersSnapshot.size;
+        const facultyCount = facultySnapshot.size;
+
+        addResult('success', 'Data Reading', 
+          'Successfully read data from database!',
+          `Users: ${usersCount}, Faculty: ${facultyCount}`);
+        
+        // Show sample data
+        if (usersCount > 0) {
+          const sampleUser = usersSnapshot.docs[0].data();
+          addResult('info', 'Sample User Data', 
+            'Here\'s a sample user from your database:',
+            JSON.stringify(sampleUser, null, 2));
+        }
+        
+        return true;
+      } catch (error) {
+        addResult('error', 'Data Reading Failed', 
+          'Could not read data from database.',
+          error.message);
+        return false;
+      }
+    }
+
+    async function testAuthentication() {
+      addResult('info', 'Testing Authentication', 'Testing Firebase Authentication...');
+      
+      try {
+        // Try to check auth state
+        const user = auth.currentUser;
+        
+        if (user) {
+          addResult('success', 'Authentication', 
+            'User is currently signed in!',
+            `Email: ${user.email}`);
+        } else {
+          addResult('warning', 'Authentication', 
+            'No user currently signed in. This is normal for testing.',
+            'Try signing in through login.html to test authentication');
+        }
+        
+        return true;
+      } catch (error) {
+        addResult('error', 'Authentication Failed', 
+          'Could not test authentication.',
+          error.message);
+        return false;
+      }
+    }
+
+    async function runAllTests() {
+      clearResults();
+      addResult('info', 'Starting Comprehensive Test', 'Running all database tests...');
+      
+      const tests = [
+        { name: 'Firebase Connection', fn: testFirebaseConnection },
+        { name: 'Data Reading', fn: testReadData },
+        { name: 'User Creation', fn: testCreateUser },
+        { name: 'Authentication', fn: testAuthentication }
+      ];
+
+      let passed = 0;
+      let failed = 0;
+
+      for (const test of tests) {
+        try {
+          const result = await test.fn();
+          if (result) passed++;
+          else failed++;
+        } catch (error) {
+          failed++;
+          addResult('error', `${test.name} Error`, 
+            `Unexpected error during ${test.name.toLowerCase()}.`,
+            error.message);
+        }
+      }
+
+      // Summary
+      const totalTests = tests.length;
+      if (failed === 0) {
+        addResult('success', 'All Tests Passed!', 
+          `✅ All ${totalTests} tests completed successfully! Your database is working perfectly.`);
+      } else {
+        addResult('warning', 'Test Results Summary', 
+          `⚠️ ${passed} tests passed, ${failed} tests failed. Please check your Firebase configuration.`);
+      }
+    }
+
+    function clearResults() {
+      resultsContainer.innerHTML = '';
+    }
+
+    // Global functions for buttons
+    window.runAllTests = runAllTests;
+    window.testCreateUser = testCreateUser;
+    window.testReadData = testReadData;
+    window.testAuthentication = testAuthentication;
+    window.clearResults = clearResults;
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      showConfig();
+      addResult('info', 'Database Test Ready', 
+        'Click "Run All Tests" to start testing your Firebase database connection.');
+    });
+  </script>
+</body>
+</html>

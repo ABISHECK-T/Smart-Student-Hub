@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Login - Demo</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      min-height: 100vh;
+    }
+    
+    .login-card {
+      max-width: 400px;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+    }
+
+    .loading {
+      display: none;
+    }
+
+    .loading.show {
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+      <div class="col-md-6">
+        <div class="card login-card mx-auto">
+          <div class="card-header text-center bg-primary text-white">
+            <h4><i class="fas fa-chalkboard-teacher me-2"></i>Faculty Login (Demo)</h4>
+            <small>Uses Local Storage - No Firebase Required</small>
+          </div>
+          
+          <div class="card-body">
+            <form id="loginForm">
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" placeholder="Enter email" required>
+              </div>
+              
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" placeholder="Enter password" required>
+              </div>
+
+              <div class="alert d-none" id="messageAlert" role="alert">
+                <span id="messageText"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100 mb-3" id="loginBtn">
+                <span class="loading spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                <span id="loginBtnText">Login</span>
+              </button>
+            </form>
+
+            <div class="text-center">
+              <p class="mb-2">
+                Don't have an account? 
+                <a href="signup-demo.html" class="text-decoration-none">Sign up (Demo)</a>
+              </p>
+              <p class="mb-0">
+                <a href="index.html" class="text-decoration-none">
+                  <i class="fas fa-arrow-left me-1"></i>Back to Home
+                </a>
+              </p>
+            </div>
+
+            <!-- Demo Credentials -->
+            <div class="mt-4 p-3 bg-light rounded">
+              <h6 class="text-primary">Demo Credentials:</h6>
+              <ul class="list-unstyled small mb-2">
+                <li><strong>Email:</strong> demo@faculty.com</li>
+                <li><strong>Password:</strong> demo123</li>
+              </ul>
+              <button type="button" class="btn btn-outline-secondary btn-sm" id="fillDemoBtn">
+                Fill Demo Credentials
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Demo users database (stored in localStorage)
+    const demoUsers = [
+      {
+        id: 'demo1',
+        email: 'demo@faculty.com',
+        password: 'demo123',
+        firstName: 'Demo',
+        lastName: 'Faculty',
+        department: 'Computer Science',
+        facultyId: 'FAC001'
+      },
+      {
+        id: 'abisheck',
+        email: 'abisheck@college.edu',
+        password: '123456',
+        firstName: 'Abisheck',
+        lastName: 'Kumar',
+        department: 'Physics',
+        facultyId: 'TCH12345'
+      }
+    ];
+
+    // Initialize demo users in localStorage if not exists
+    if (!localStorage.getItem('demoUsers')) {
+      localStorage.setItem('demoUsers', JSON.stringify(demoUsers));
+    }
+    
+    // DOM elements
+    const loginForm = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const messageAlert = document.getElementById('messageAlert');
+    const messageText = document.getElementById('messageText');
+    const loginBtn = document.getElementById('loginBtn');
+    const loading = document.querySelector('.loading');
+    const loginBtnText = document.getElementById('loginBtnText');
+    const fillDemoBtn = document.getElementById('fillDemoBtn');
+
+    // Show message function
+    function showMessage(message, type = 'danger') {
+      messageAlert.className = `alert alert-${type}`;
+      messageText.textContent = message;
+      messageAlert.classList.remove('d-none');
+    }
+
+    // Hide message function
+    function hideMessage() {
+      messageAlert.classList.add('d-none');
+    }
+
+    // Show loading state
+    function showLoading() {
+      loading.classList.add('show');
+      loginBtnText.textContent = 'Signing in...';
+      loginBtn.disabled = true;
+    }
+
+    // Hide loading state
+    function hideLoading() {
+      loading.classList.remove('show');
+      loginBtnText.textContent = 'Login';
+      loginBtn.disabled = false;
+    }
+
+    // Fill demo credentials
+    fillDemoBtn.addEventListener('click', () => {
+      emailInput.value = 'demo@faculty.com';
+      passwordInput.value = 'demo123';
+    });
+
+    // Handle login form submission
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideMessage();
+      
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!email || !password) {
+        showMessage('Please fill in all fields');
+        return;
+      }
+
+      showLoading();
+
+      // Simulate network delay
+      setTimeout(() => {
+        const users = JSON.parse(localStorage.getItem('demoUsers') || '[]');
+        const user = users.find(u => u.email === email && u.password === password);
+
+        if (user) {
+          // Login successful
+          sessionStorage.setItem('currentUser', JSON.stringify({
+            uid: user.id,
+            email: user.email,
+            firstName: user.firstName,
+            lastName: user.lastName,
+            department: user.department,
+            facultyId: user.facultyId,
+            isDemo: true
+          }));
+
+          showMessage('Login successful! Redirecting...', 'success');
+          
+          // Redirect after successful login
+          setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 1500);
+
+        } else {
+          showMessage('Invalid email or password');
+        }
+
+        hideLoading();
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

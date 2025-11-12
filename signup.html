@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Hub SIH 2024 - Faculty Registration</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      min-height: 100vh;
+    }
+    
+    .signup-card {
+      max-width: 450px;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+    }
+
+    .loading {
+      display: none;
+    }
+
+    .loading.show {
+      display: inline-block;
+    }
+
+    .password-strength {
+      height: 4px;
+      margin-top: 5px;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .password-strength.weak {
+      background-color: #dc3545;
+      width: 33%;
+    }
+
+    .password-strength.medium {
+      background-color: #ffc107;
+      width: 66%;
+    }
+
+    .password-strength.strong {
+      background-color: #28a745;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Project Title Header -->
+    <div class="row justify-content-center pt-3">
+      <div class="col-md-8 text-center">
+        <h1 class="text-primary mb-2">
+          <i class="fas fa-graduation-cap me-3"></i>Student Hub SIH 2024
+        </h1>
+        <p class="text-muted mb-4">College Student Management System</p>
+      </div>
+    </div>
+    
+    <div class="row justify-content-center align-items-center min-vh-75 py-4">
+      <div class="col-md-6">
+        <div class="card signup-card mx-auto">
+          <div class="card-header text-center bg-success text-white">
+            <h4><i class="fas fa-user-plus me-2"></i>Faculty Registration</h4>
+          </div>
+          
+          <div class="card-body">
+            <form id="signupForm">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label for="firstName" class="form-label">First Name</label>
+                    <input type="text" class="form-control" id="firstName" placeholder="First name" value="John" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label for="lastName" class="form-label">Last Name</label>
+                    <input type="text" class="form-control" id="lastName" placeholder="Last name" value="Doe" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="email" placeholder="Enter email" value="john.doe@college.edu" required>
+                <div class="form-text">
+                  <i class="fas fa-info-circle"></i> 
+                  Default test data loaded. Change email to create new account.
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="department" class="form-label">Department</label>
+                <select class="form-select" id="department" required>
+                  <option value="">Select Department</option>
+                  <option value="Computer Science" selected>Computer Science</option>
+                  <option value="Physics">Physics</option>
+                  <option value="Chemistry">Chemistry</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Biology">Biology</option>
+                  <option value="English">English</option>
+                  <option value="History">History</option>
+                  <option value="Economics">Economics</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="facultyId" class="form-label">Faculty ID</label>
+                <input type="text" class="form-control" id="facultyId" placeholder="Enter faculty ID" value="FAC001" required>
+              </div>
+              
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" placeholder="Enter password" value="password123" required>
+                <div class="password-strength" id="passwordStrength"></div>
+                <div class="form-text">
+                  <i class="fas fa-info-circle"></i> 
+                  Default password loaded. Must be at least 6 characters long.
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm password" value="password123" required>
+              </div>
+
+              <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="terms" required>
+                <label class="form-check-label" for="terms">
+                  I agree to the <a href="#" class="text-decoration-none">Terms and Conditions</a>
+                </label>
+              </div>
+
+              <div class="alert d-none" id="messageAlert" role="alert">
+                <span id="messageText"></span>
+              </div>
+
+              <button type="submit" class="btn btn-success w-100 mb-3" id="signupBtn">
+                <span class="loading spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                <span id="signupBtnText">Create Account</span>
+              </button>
+            </form>
+
+            <div class="text-center">
+              <p class="mb-2">
+                Already have an account? 
+                <a href="login.html" class="text-decoration-none">Login</a>
+              </p>
+              <p class="mb-0">
+                <a href="index.html" class="text-decoration-none">
+                  <i class="fas fa-arrow-left me-1"></i>Back to Home
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Firebase Configuration -->
+  <script type="module" src="js/firebase-config.js"></script>
+
+  <script type="module">
+    // Import Firebase functions
+    import { 
+      getAuth, 
+      createUserWithEmailAndPassword,
+      updateProfile
+    } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+    import { 
+      getFirestore, 
+      doc, 
+      setDoc 
+    } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+    const auth = getAuth();
+    const db = getFirestore();
+    
+    // DOM elements
+    const signupForm = document.getElementById('signupForm');
+    const firstNameInput = document.getElementById('firstName');
+    const lastNameInput = document.getElementById('lastName');
+    const emailInput = document.getElementById('email');
+    const departmentInput = document.getElementById('department');
+    const facultyIdInput = document.getElementById('facultyId');
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const termsCheckbox = document.getElementById('terms');
+    const messageAlert = document.getElementById('messageAlert');
+    const messageText = document.getElementById('messageText');
+    const signupBtn = document.getElementById('signupBtn');
+    const loading = document.querySelector('.loading');
+    const signupBtnText = document.getElementById('signupBtnText');
+    const passwordStrength = document.getElementById('passwordStrength');
+
+    // Show message function
+    function showMessage(message, type = 'danger') {
+      messageAlert.className = `alert alert-${type}`;
+      messageText.textContent = message;
+      messageAlert.classList.remove('d-none');
+    }
+
+    // Hide message function
+    function hideMessage() {
+      messageAlert.classList.add('d-none');
+    }
+
+    // Show loading state
+    function showLoading() {
+      loading.classList.add('show');
+      signupBtnText.textContent = 'Creating Account...';
+      signupBtn.disabled = true;
+    }
+
+    // Hide loading state
+    function hideLoading() {
+      loading.classList.remove('show');
+      signupBtnText.textContent = 'Create Account';
+      signupBtn.disabled = false;
+    }
+
+    // Password strength checker
+    function checkPasswordStrength(password) {
+      const strength = {
+        score: 0,
+        feedback: ''
+      };
+
+      if (password.length >= 6) strength.score += 1;
+      if (password.match(/[A-Z]/)) strength.score += 1;
+      if (password.match(/[0-9]/)) strength.score += 1;
+      if (password.match(/[^A-Za-z0-9]/)) strength.score += 1;
+
+      // Update visual indicator
+      passwordStrength.className = 'password-strength';
+      if (strength.score >= 3) {
+        passwordStrength.classList.add('strong');
+      } else if (strength.score >= 2) {
+        passwordStrength.classList.add('medium');
+      } else if (strength.score >= 1) {
+        passwordStrength.classList.add('weak');
+      }
+
+      return strength;
+    }
+
+    // Password input event listener
+    passwordInput.addEventListener('input', (e) => {
+      checkPasswordStrength(e.target.value);
+    });
+
+    // Validate passwords match
+    function validatePasswords() {
+      if (passwordInput.value !== confirmPasswordInput.value) {
+        confirmPasswordInput.setCustomValidity('Passwords do not match');
+        return false;
+      } else {
+        confirmPasswordInput.setCustomValidity('');
+        return true;
+      }
+    }
+
+    confirmPasswordInput.addEventListener('input', validatePasswords);
+
+    // Handle signup form submission
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideMessage();
+      
+      const firstName = firstNameInput.value.trim();
+      const lastName = lastNameInput.value.trim();
+      const email = emailInput.value.trim();
+      const department = departmentInput.value;
+      const facultyId = facultyIdInput.value.trim();
+      const password = passwordInput.value;
+      const confirmPassword = confirmPasswordInput.value;
+      const termsAccepted = termsCheckbox.checked;
+
+      // Validation
+      if (!firstName || !lastName || !email || !department || !facultyId || !password || !confirmPassword) {
+        showMessage('Please fill in all fields');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showMessage('Passwords do not match');
+        return;
+      }
+
+      if (password.length < 6) {
+        showMessage('Password must be at least 6 characters long');
+        return;
+      }
+
+      if (!termsAccepted) {
+        showMessage('Please accept the terms and conditions');
+        return;
+      }
+
+      showLoading();
+
+      try {
+        // Create user with Firebase Auth
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+
+        // Update user profile
+        await updateProfile(user, {
+          displayName: `${firstName} ${lastName}`
+        });
+
+        // Save additional user data to Firestore
+        await setDoc(doc(db, 'users', user.uid), {
+          firstName: firstName,
+          lastName: lastName,
+          email: email,
+          department: department,
+          facultyId: facultyId,
+          role: 'faculty',
+          createdAt: new Date().toISOString(),
+          uid: user.uid
+        });
+
+        // Save faculty-specific data
+        await setDoc(doc(db, 'faculty', user.uid), {
+          firstName: firstName,
+          lastName: lastName,
+          email: email,
+          department: department,
+          facultyId: facultyId,
+          subjects: [],
+          classes: [],
+          createdAt: new Date().toISOString()
+        });
+
+        showMessage('Account created successfully! Redirecting to login...', 'success');
+        
+        // Clear form
+        signupForm.reset();
+        passwordStrength.className = 'password-strength';
+        
+        // Redirect after successful signup
+        setTimeout(() => {
+          window.location.href = 'login.html';
+        }, 2000);
+
+      } catch (error) {
+        let errorMessage = 'Signup failed. Please try again.';
+        
+        switch (error.code) {
+          case 'auth/email-already-in-use':
+            errorMessage = 'An account with this email already exists.';
+            break;
+          case 'auth/invalid-email':
+            errorMessage = 'Invalid email address.';
+            break;
+          case 'auth/weak-password':
+            errorMessage = 'Password is too weak.';
+            break;
+          case 'auth/network-request-failed':
+            errorMessage = 'Network error. Please check your connection.';
+            break;
+        }
+        
+        showMessage(errorMessage);
+      } finally {
+        hideLoading();
+      }
+    });
+
+    // Demo signup button (for testing without Firebase setup)
+    const demoSignupBtn = document.createElement('button');
+    demoSignupBtn.type = 'button';
+    demoSignupBtn.className = 'btn btn-outline-secondary w-100 mt-2';
+    demoSignupBtn.innerHTML = '<i class="fas fa-play me-2"></i>Demo Signup (No Firebase)';
+    demoSignupBtn.addEventListener('click', () => {
+      // Fill demo data
+      firstNameInput.value = 'John';
+      lastNameInput.value = 'Doe';
+      emailInput.value = 'john.doe@college.edu';
+      departmentInput.value = 'Computer Science';
+      facultyIdInput.value = 'FAC001';
+      passwordInput.value = 'demo123';
+      confirmPasswordInput.value = 'demo123';
+      termsCheckbox.checked = true;
+      
+      showMessage('Demo account created successfully! Redirecting...', 'success');
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 1500);
+    });
+    
+    // Add demo button to the form
+    signupForm.appendChild(demoSignupBtn);
+  </script>
+</body>
+</html>

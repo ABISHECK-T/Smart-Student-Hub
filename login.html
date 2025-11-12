@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Hub SIH 2024 - Faculty Login</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      min-height: 100vh;
+    }
+    
+    .login-card {
+      max-width: 400px;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+    }
+
+    .loading {
+      display: none;
+    }
+
+    .loading.show {
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Project Title Header -->
+    <div class="row justify-content-center pt-4">
+      <div class="col-md-8 text-center">
+        <h1 class="text-primary mb-2">
+          <i class="fas fa-graduation-cap me-3"></i>Student Hub SIH 2024
+        </h1>
+        <p class="text-muted mb-4">College Student Management System</p>
+      </div>
+    </div>
+    
+    <div class="row justify-content-center align-items-center min-vh-75">
+      <div class="col-md-6">
+        <div class="card login-card mx-auto">
+          <div class="card-header text-center bg-primary text-white">
+            <h4><i class="fas fa-chalkboard-teacher me-2"></i>Faculty Login</h4>
+          </div>
+          
+          <div class="card-body">
+            <form id="loginForm">
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" placeholder="Enter email" value="john.doe@college.edu" required>
+                <div class="form-text">
+                  <i class="fas fa-info-circle"></i> 
+                  Default test email loaded. You can change it or create new account.
+                </div>
+              </div>
+              
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" placeholder="Enter password" value="password123" required>
+                <div class="form-text">
+                  <i class="fas fa-info-circle"></i> 
+                  Default test password loaded.
+                </div>
+              </div>
+
+              <div class="alert d-none" id="messageAlert" role="alert">
+                <span id="messageText"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100 mb-3" id="loginBtn">
+                <span class="loading spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                <span id="loginBtnText">Login</span>
+              </button>
+            </form>
+
+            <div class="text-center">
+              <p class="mb-2">
+                <a href="#" class="text-decoration-none" id="forgotPasswordBtn">Forgot Password?</a>
+              </p>
+              <p class="mb-2">
+                Don't have an account? 
+                <a href="signup.html" class="text-decoration-none">Sign up</a>
+              </p>
+              <div class="mb-2 p-2 bg-light rounded">
+                <small class="text-muted">Don't have Firebase setup?</small><br>
+                <a href="login-demo.html" class="text-decoration-none btn btn-outline-secondary btn-sm">
+                  <i class="fas fa-play me-1"></i>Try Demo Version
+                </a>
+              </div>
+              <p class="mb-0">
+                <a href="index.html" class="text-decoration-none">
+                  <i class="fas fa-arrow-left me-1"></i>Back to Home
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Firebase Configuration -->
+  <script type="module" src="js/firebase-config.js"></script>
+
+  <script type="module">
+    // Import Firebase functions
+    import { 
+      getAuth, 
+      signInWithEmailAndPassword,
+      sendPasswordResetEmail
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    const auth = getAuth();
+    
+    // DOM elements
+    const loginForm = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const messageAlert = document.getElementById('messageAlert');
+    const messageText = document.getElementById('messageText');
+    const loginBtn = document.getElementById('loginBtn');
+    const loading = document.querySelector('.loading');
+    const loginBtnText = document.getElementById('loginBtnText');
+    const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
+
+    // Show message function
+    function showMessage(message, type = 'danger') {
+      messageAlert.className = `alert alert-${type}`;
+      messageText.textContent = message;
+      messageAlert.classList.remove('d-none');
+    }
+
+    // Hide message function
+    function hideMessage() {
+      messageAlert.classList.add('d-none');
+    }
+
+    // Show loading state
+    function showLoading() {
+      loading.classList.add('show');
+      loginBtnText.textContent = 'Signing in...';
+      loginBtn.disabled = true;
+    }
+
+    // Hide loading state
+    function hideLoading() {
+      loading.classList.remove('show');
+      loginBtnText.textContent = 'Login';
+      loginBtn.disabled = false;
+    }
+
+    // Handle login form submission
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideMessage();
+      
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!email || !password) {
+        showMessage('Please fill in all fields');
+        return;
+      }
+
+      showLoading();
+
+      try {
+        // Sign in with Firebase
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+
+        showMessage('Login successful! Redirecting...', 'success');
+        
+        // Redirect after successful login
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1500);
+
+      } catch (error) {
+        let errorMessage = 'Login failed. Please try again.';
+        
+        switch (error.code) {
+          case 'auth/user-not-found':
+            errorMessage = 'No account found with this email.';
+            break;
+          case 'auth/wrong-password':
+            errorMessage = 'Incorrect password.';
+            break;
+          case 'auth/invalid-email':
+            errorMessage = 'Invalid email address.';
+            break;
+          case 'auth/user-disabled':
+            errorMessage = 'This account has been disabled.';
+            break;
+          case 'auth/too-many-requests':
+            errorMessage = 'Too many failed attempts. Please try again later.';
+            break;
+        }
+        
+        showMessage(errorMessage);
+      } finally {
+        hideLoading();
+      }
+    });
+
+    // Handle forgot password
+    forgotPasswordBtn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      
+      const email = emailInput.value.trim();
+      if (!email) {
+        showMessage('Please enter your email address first');
+        return;
+      }
+
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showMessage('Password reset email sent! Check your inbox.', 'success');
+      } catch (error) {
+        showMessage('Error sending reset email. Please check your email address.');
+      }
+    });
+
+    // Demo login button (for testing without Firebase setup)
+    const demoLoginBtn = document.createElement('button');
+    demoLoginBtn.type = 'button';
+    demoLoginBtn.className = 'btn btn-outline-secondary w-100 mt-2';
+    demoLoginBtn.innerHTML = '<i class="fas fa-play me-2"></i>Demo Login (No Firebase)';
+    demoLoginBtn.addEventListener('click', () => {
+      // Demo credentials
+      emailInput.value = 'demo@faculty.com';
+      passwordInput.value = 'demo123';
+      
+      showMessage('Demo login successful! Redirecting...', 'success');
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 1500);
+    });
+    
+    // Add demo button to the form
+    loginForm.appendChild(demoLoginBtn);
+  </script>
+</body>
+</html>
