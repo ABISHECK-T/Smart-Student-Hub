@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Profile</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2575fc;
+      --primary-dark: #1a4bb8;
+      --sidebar-bg: #1a4bb8;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f8f9fa;
+    }
+
+    .sidebar {
+      background: var(--sidebar-bg);
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    .sidebar .nav-link {
+      color: rgba(255,255,255,0.8);
+      padding: 15px 20px;
+      border-radius: 0;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar .nav-link:hover {
+      background: rgba(255,255,255,0.1);
+      color: white;
+    }
+
+    .sidebar .nav-link.active {
+      background: rgba(255,255,255,0.2);
+      border-left: 4px solid white;
+      color: white;
+    }
+
+    .sidebar .nav-link i {
+      width: 20px;
+      margin-right: 10px;
+    }
+
+    .profile-header {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      padding: 30px;
+      margin-bottom: 30px;
+    }
+
+    .profile-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid var(--primary);
+      object-fit: cover;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      padding: 25px;
+      margin-bottom: 20px;
+      border-left: 5px solid var(--primary);
+    }
+
+    .info-card h5 {
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .info-card h5 i {
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <div class="col-md-3 col-lg-2 px-0">
+        <div class="sidebar">
+          <!-- Sidebar Header -->
+          <div class="p-3 text-white border-bottom border-light border-opacity-25">
+            <h5 class="mb-0">
+              <i class="fas fa-chalkboard-teacher me-2"></i>
+              Faculty Portal
+            </h5>
+          </div>
+
+          <!-- Navigation -->
+          <nav class="nav flex-column mt-3">
+            <a href="dashboard.html" class="nav-link">
+              <i class="fas fa-home"></i> Dashboard
+            </a>
+            <a href="profile.html" class="nav-link active">
+              <i class="fas fa-user"></i> Profile
+            </a>
+            <a href="display.html" class="nav-link">
+              <i class="fas fa-book"></i> Class Consolidate
+            </a>
+            <a href="mark.html" class="nav-link">
+              <i class="fas fa-edit"></i> Post Marks
+            </a>
+            <a href="attendance.html" class="nav-link">
+              <i class="fas fa-clipboard-check"></i> Attendance
+            </a>
+            <a href="portfolio.html" class="nav-link">
+              <i class="fas fa-folder"></i> Student Portfolio
+            </a>
+            <div class="mt-4 pt-3 border-top border-light border-opacity-25">
+              <a href="login.html" class="nav-link text-warning">
+                <i class="fas fa-sign-out-alt"></i> Logout
+              </a>
+            </div>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-md-9 col-lg-10">
+        <div class="p-4">
+          <!-- Profile Header -->
+          <div class="profile-header">
+            <div class="row align-items-center">
+              <div class="col-auto">
+                <img src="https://via.placeholder.com/120" alt="Profile Picture" class="profile-img">
+              </div>
+              <div class="col">
+                <h2 class="mb-2 text-primary">Mr. Abisheck</h2>
+                <p class="mb-1 text-muted">Physics Lecturer | Faculty ID: TCH12345</p>
+                <p class="mb-0 text-muted">
+                  <strong>Department:</strong> Physics | 
+                  <strong>Experience:</strong> 8 Years
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Information -->
+          <div class="info-card">
+            <h5><i class="fas fa-info-circle"></i> Personal Information</h5>
+            <div class="row">
+              <div class="col-md-6">
+                <p><strong>Email:</strong> abisheck@college.edu</p>
+                <p><strong>Phone:</strong> +91 98765 43210</p>
+              </div>
+              <div class="col-md-6">
+                <p><strong>Address:</strong> Chennai, Tamil Nadu</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Professional Information -->
+          <div class="info-card">
+            <h5><i class="fas fa-briefcase"></i> Professional Information</h5>
+            <div class="row">
+              <div class="col-md-4">
+                <p><strong>Subjects Taught:</strong></p>
+                <ul class="list-unstyled ms-3">
+                  <li>• Physics (B.Sc & M.Sc)</li>
+                  <li>• Applied Mechanics</li>
+                </ul>
+              </div>
+              <div class="col-md-4">
+                <p><strong>Special Skills:</strong></p>
+                <ul class="list-unstyled ms-3">
+                  <li>• Research in Quantum Mechanics</li>
+                  <li>• Mentoring Science Projects</li>
+                </ul>
+              </div>
+              <div class="col-md-4">
+                <p><strong>Achievements:</strong></p>
+                <ul class="list-unstyled ms-3">
+                  <li>• Best Faculty Award (2022)</li>
+                  <li>• Published 5 International Research Papers</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="d-flex gap-3 mt-4">
+            <a href="timetable.html" class="btn btn-primary">
+              <i class="fas fa-calendar-alt me-2"></i> View Timetable
+            </a>
+            <a href="dashboard.html" class="btn btn-outline-primary">
+              <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

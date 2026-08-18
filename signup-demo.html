@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Signup - Demo</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      min-height: 100vh;
+    }
+    
+    .signup-card {
+      max-width: 450px;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+    }
+
+    .loading {
+      display: none;
+    }
+
+    .loading.show {
+      display: inline-block;
+    }
+
+    .password-strength {
+      height: 4px;
+      margin-top: 5px;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .password-strength.weak {
+      background-color: #dc3545;
+      width: 33%;
+    }
+
+    .password-strength.medium {
+      background-color: #ffc107;
+      width: 66%;
+    }
+
+    .password-strength.strong {
+      background-color: #28a745;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="row justify-content-center align-items-center min-vh-100 py-4">
+      <div class="col-md-6">
+        <div class="card signup-card mx-auto">
+          <div class="card-header text-center bg-success text-white">
+            <h4><i class="fas fa-user-plus me-2"></i>Faculty Registration (Demo)</h4>
+            <small>Uses Local Storage - No Firebase Required</small>
+          </div>
+          
+          <div class="card-body">
+            <form id="signupForm">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label for="firstName" class="form-label">First Name</label>
+                    <input type="text" class="form-control" id="firstName" placeholder="First name" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label for="lastName" class="form-label">Last Name</label>
+                    <input type="text" class="form-control" id="lastName" placeholder="Last name" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="email" placeholder="Enter email" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="department" class="form-label">Department</label>
+                <select class="form-select" id="department" required>
+                  <option value="">Select Department</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Physics">Physics</option>
+                  <option value="Chemistry">Chemistry</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Biology">Biology</option>
+                  <option value="English">English</option>
+                  <option value="History">History</option>
+                  <option value="Economics">Economics</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="facultyId" class="form-label">Faculty ID</label>
+                <input type="text" class="form-control" id="facultyId" placeholder="Enter faculty ID" required>
+              </div>
+              
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" placeholder="Enter password" required>
+                <div class="password-strength" id="passwordStrength"></div>
+                <div class="form-text">Password must be at least 6 characters long</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm password" required>
+              </div>
+
+              <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="terms" required>
+                <label class="form-check-label" for="terms">
+                  I agree to the Terms and Conditions
+                </label>
+              </div>
+
+              <div class="alert d-none" id="messageAlert" role="alert">
+                <span id="messageText"></span>
+              </div>
+
+              <button type="submit" class="btn btn-success w-100 mb-3" id="signupBtn">
+                <span class="loading spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                <span id="signupBtnText">Create Account</span>
+              </button>
+            </form>
+
+            <div class="text-center">
+              <p class="mb-2">
+                Already have an account? 
+                <a href="login-demo.html" class="text-decoration-none">Login (Demo)</a>
+              </p>
+              <p class="mb-0">
+                <a href="index.html" class="text-decoration-none">
+                  <i class="fas fa-arrow-left me-1"></i>Back to Home
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // DOM elements
+    const signupForm = document.getElementById('signupForm');
+    const firstNameInput = document.getElementById('firstName');
+    const lastNameInput = document.getElementById('lastName');
+    const emailInput = document.getElementById('email');
+    const departmentInput = document.getElementById('department');
+    const facultyIdInput = document.getElementById('facultyId');
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const termsCheckbox = document.getElementById('terms');
+    const messageAlert = document.getElementById('messageAlert');
+    const messageText = document.getElementById('messageText');
+    const signupBtn = document.getElementById('signupBtn');
+    const loading = document.querySelector('.loading');
+    const signupBtnText = document.getElementById('signupBtnText');
+    const passwordStrength = document.getElementById('passwordStrength');
+
+    // Show message function
+    function showMessage(message, type = 'danger') {
+      messageAlert.className = `alert alert-${type}`;
+      messageText.textContent = message;
+      messageAlert.classList.remove('d-none');
+    }
+
+    // Hide message function
+    function hideMessage() {
+      messageAlert.classList.add('d-none');
+    }
+
+    // Show loading state
+    function showLoading() {
+      loading.classList.add('show');
+      signupBtnText.textContent = 'Creating Account...';
+      signupBtn.disabled = true;
+    }
+
+    // Hide loading state
+    function hideLoading() {
+      loading.classList.remove('show');
+      signupBtnText.textContent = 'Create Account';
+      signupBtn.disabled = false;
+    }
+
+    // Password strength checker
+    function checkPasswordStrength(password) {
+      let score = 0;
+      if (password.length >= 6) score += 1;
+      if (password.match(/[A-Z]/)) score += 1;
+      if (password.match(/[0-9]/)) score += 1;
+      if (password.match(/[^A-Za-z0-9]/)) score += 1;
+
+      // Update visual indicator
+      passwordStrength.className = 'password-strength';
+      if (score >= 3) {
+        passwordStrength.classList.add('strong');
+      } else if (score >= 2) {
+        passwordStrength.classList.add('medium');
+      } else if (score >= 1) {
+        passwordStrength.classList.add('weak');
+      }
+    }
+
+    // Password input event listener
+    passwordInput.addEventListener('input', (e) => {
+      checkPasswordStrength(e.target.value);
+    });
+
+    // Validate passwords match
+    function validatePasswords() {
+      if (passwordInput.value !== confirmPasswordInput.value) {
+        confirmPasswordInput.setCustomValidity('Passwords do not match');
+        return false;
+      } else {
+        confirmPasswordInput.setCustomValidity('');
+        return true;
+      }
+    }
+
+    confirmPasswordInput.addEventListener('input', validatePasswords);
+
+    // Handle signup form submission
+    signupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      hideMessage();
+      
+      const firstName = firstNameInput.value.trim();
+      const lastName = lastNameInput.value.trim();
+      const email = emailInput.value.trim();
+      const department = departmentInput.value;
+      const facultyId = facultyIdInput.value.trim();
+      const password = passwordInput.value;
+      const confirmPassword = confirmPasswordInput.value;
+      const termsAccepted = termsCheckbox.checked;
+
+      // Validation
+      if (!firstName || !lastName || !email || !department || !facultyId || !password || !confirmPassword) {
+        showMessage('Please fill in all fields');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showMessage('Passwords do not match');
+        return;
+      }
+
+      if (password.length < 6) {
+        showMessage('Password must be at least 6 characters long');
+        return;
+      }
+
+      if (!termsAccepted) {
+        showMessage('Please accept the terms and conditions');
+        return;
+      }
+
+      showLoading();
+
+      // Simulate network delay
+      setTimeout(() => {
+        // Get existing users from localStorage
+        const existingUsers = JSON.parse(localStorage.getItem('demoUsers') || '[]');
+        
+        // Check if email already exists
+        if (existingUsers.some(user => user.email === email)) {
+          showMessage('An account with this email already exists');
+          hideLoading();
+          return;
+        }
+
+        // Create new user
+        const newUser = {
+          id: Date.now().toString(), // Simple ID generation
+          email: email,
+          password: password, // In real app, this would be hashed
+          firstName: firstName,
+          lastName: lastName,
+          department: department,
+          facultyId: facultyId,
+          createdAt: new Date().toISOString()
+        };
+
+        // Add to users array
+        existingUsers.push(newUser);
+        localStorage.setItem('demoUsers', JSON.stringify(existingUsers));
+
+        showMessage('Account created successfully! Redirecting to login...', 'success');
+        
+        // Clear form
+        signupForm.reset();
+        passwordStrength.className = 'password-strength';
+        
+        // Redirect after successful signup
+        setTimeout(() => {
+          window.location.href = 'login-demo.html';
+        }, 2000);
+
+        hideLoading();
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

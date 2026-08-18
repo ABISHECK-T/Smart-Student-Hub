@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Firebase Connection Test - Student Hub SIH 2024</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card">
+          <div class="card-header bg-primary text-white">
+            <h4><i class="fas fa-fire"></i> Firebase Connection Test</h4>
+          </div>
+          <div class="card-body">
+            <h5>Student Hub SIH 2024 - Firebase Setup Verification</h5>
+            
+            <div id="status" class="mt-3">
+              <p class="text-info">Testing Firebase connection...</p>
+            </div>
+            
+            <div id="results" class="mt-3"></div>
+            
+            <button id="testBtn" class="btn btn-success mt-3">Test Firebase Connection</button>
+            
+            <div class="mt-4">
+              <h6>Setup Checklist:</h6>
+              <ul>
+                <li id="check1" class="text-muted">✗ Firebase project created</li>
+                <li id="check2" class="text-muted">✗ Authentication enabled</li>
+                <li id="check3" class="text-muted">✗ Firestore database created</li>
+                <li id="check4" class="text-muted">✗ Configuration updated</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { 
+      getAuth, 
+      onAuthStateChanged 
+    } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+    import { 
+      getFirestore,
+      connectFirestoreEmulator 
+    } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+    const statusDiv = document.getElementById('status');
+    const resultsDiv = document.getElementById('results');
+    const testBtn = document.getElementById('testBtn');
+
+    async function testFirebaseConnection() {
+      try {
+        statusDiv.innerHTML = '<p class="text-info">🔥 Loading Firebase configuration...</p>';
+        
+        // Try to import and test Firebase config
+        const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js");
+        
+        // Check if firebase-config.js has real values
+        let configStatus = '';
+        
+        statusDiv.innerHTML = '<p class="text-success">✅ Firebase modules loaded successfully!</p>';
+        
+        // Try to initialize (this will fail if config is not set up)
+        try {
+          await import('./js/firebase-config.js');
+          
+          const auth = getAuth();
+          const db = getFirestore();
+          
+          if (auth && db) {
+            resultsDiv.innerHTML = `
+              <div class="alert alert-success">
+                <h6>✅ Firebase Initialized Successfully!</h6>
+                <p>Your Firebase project is ready to use.</p>
+                <p><strong>Next steps:</strong></p>
+                <ol>
+                  <li>Test signup functionality</li>
+                  <li>Test login functionality</li>
+                  <li>Check Firebase Console for data</li>
+                </ol>
+              </div>
+            `;
+            
+            // Update checklist
+            document.getElementById('check1').innerHTML = '✅ Firebase project created';
+            document.getElementById('check1').className = 'text-success';
+            document.getElementById('check4').innerHTML = '✅ Configuration updated';
+            document.getElementById('check4').className = 'text-success';
+            
+          } else {
+            throw new Error('Auth or Firestore not initialized');
+          }
+          
+        } catch (error) {
+          resultsDiv.innerHTML = `
+            <div class="alert alert-warning">
+              <h6>⚠️ Firebase Configuration Needed</h6>
+              <p>Error: ${error.message}</p>
+              <p><strong>Please follow these steps:</strong></p>
+              <ol>
+                <li>Create Firebase project: "Student Hub SIH 2024"</li>
+                <li>Enable Authentication (Email/Password)</li>
+                <li>Create Firestore database</li>
+                <li>Get your config and update js/firebase-config.js</li>
+              </ol>
+              <p><a href="FIREBASE_PROJECT_SETUP.md" class="btn btn-primary btn-sm">View Setup Guide</a></p>
+            </div>
+          `;
+        }
+        
+      } catch (error) {
+        statusDiv.innerHTML = '<p class="text-danger">❌ Firebase modules failed to load</p>';
+        resultsDiv.innerHTML = `
+          <div class="alert alert-danger">
+            <h6>❌ Connection Failed</h6>
+            <p>Error: ${error.message}</p>
+            <p>Please check your internet connection and Firebase setup.</p>
+          </div>
+        `;
+      }
+    }
+
+    testBtn.addEventListener('click', testFirebaseConnection);
+    
+    // Auto-test on page load
+    window.addEventListener('load', testFirebaseConnection);
+  </script>
+</body>
+</html>
